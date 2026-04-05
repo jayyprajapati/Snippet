@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Board from './components/Board.jsx'
 import CodeViewer from './components/CodeViewer.jsx'
 import Controls from './components/Controls.jsx'
+import PlaybackSettings from './components/PlaybackSettings.jsx'
 import StatePanel from './components/StatePanel.jsx'
 import {
   createInitialStep,
@@ -212,36 +213,26 @@ function App() {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(63,182,255,0.18),transparent_33%),radial-gradient(circle_at_80%_80%,rgba(42,191,136,0.15),transparent_34%)]" />
 
       <div className="relative mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 py-6 md:px-7 lg:py-8">
-        <header className="panel space-y-3">
-          <p className="panel-title">Backtracking Visual Lab</p>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-100 md:text-4xl">
-            N-Queens Visualizer
-          </h1>
-          <p className="max-w-3xl text-sm text-slate-300 md:text-base">
-            Watch every decision the algorithm makes, understand why positions are rejected,
-            and observe exactly how recursion unwinds during backtracking.
-          </p>
-          <p className="mono text-xs text-slate-400">
-            Coordinates and set values use 0-based indexing.
-          </p>
-        </header>
+        <section className="grid gap-5 xl:grid-cols-[max-content_minmax(0,1fr)] xl:items-stretch">
+          <header className="panel h-full space-y-3">
+            <p className="panel-title">Backtracking Visual Lab</p>
+            <h1 className="text-2xl font-bold tracking-tight text-slate-100 md:text-4xl">
+              N-Queens Visualizer
+            </h1>
+          </header>
 
-        <Controls
-          n={n}
-          speed={speed}
-          delayMs={speedDelay}
-          isPlaying={isPlaying}
-          isFinished={isFinished}
-          isPausedForSolution={isPausedForSolution}
-          onChangeN={onChangeN}
-          onChangeSpeed={setSpeed}
-          onStart={onStart}
-          onPause={onPause}
-          onResume={onResume}
-          onReset={onReset}
-          onStepForward={onStepForward}
-          onContinueToNext={onResume}
-        />
+          <Controls
+            isPlaying={isPlaying}
+            isFinished={isFinished}
+            isPausedForSolution={isPausedForSolution}
+            onStart={onStart}
+            onPause={onPause}
+            onResume={onResume}
+            onReset={onReset}
+            onStepForward={onStepForward}
+            onContinueToNext={onResume}
+          />
+        </section>
 
         <section className="grid gap-5 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,0.95fr)]">
           <div className="space-y-5">
@@ -291,6 +282,14 @@ function App() {
             <CodeViewer activeLine={currentStep.codeLine} />
           </div>
         </section>
+
+        <PlaybackSettings
+          n={n}
+          speed={speed}
+          delayMs={speedDelay}
+          onChangeN={onChangeN}
+          onChangeSpeed={setSpeed}
+        />
 
         <footer className="mono text-center text-xs text-slate-400">
           Green = safe placement, Red = conflict, Blue = active focus.

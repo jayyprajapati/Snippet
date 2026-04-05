@@ -23,7 +23,7 @@ function Board({ n, step, lastRemoved }) {
   const isSolution = step?.action === 'solution'
 
   return (
-    <div className="mx-auto w-full max-w-[40rem]">
+    <div className="mx-auto w-full max-w-[32rem]">
       <div className="mb-1 grid text-center mono text-[11px] uppercase tracking-[0.15em] text-slate-400" style={{ gridTemplateColumns: `2rem repeat(${n}, minmax(0, 1fr))` }}>
         <span />
         {Array.from({ length: n }, (_, col) => (
